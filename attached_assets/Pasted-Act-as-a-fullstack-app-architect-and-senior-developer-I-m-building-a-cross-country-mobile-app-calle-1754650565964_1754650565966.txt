@@ -1,0 +1,104 @@
+Act as a fullstack app architect and senior developer.
+I'm building a cross-country mobile app called Fuel User App that needs to support multiple countries and cities. Please help me correct and complete the entire system flow using best practices. Use clear modular structure and help identify the missing or buggy parts.
+
+📍 Location Detection & Settings
+Automatically detect user's current country and city using Geolocation API + reverse geocoding (Mapbox or Google Maps API).
+
+Allow user to manually set/change country & city in Home Screen.
+
+When location is set/changed:
+
+Recenter map to the selected location.
+
+Fetch & show nearby fuel stations and fuel agents (based on real coordinates).
+
+Update available fuel types and snacks (local per country/city).
+
+⛽ Fuel Station & Agent Selection
+When a fuel station is clicked:
+
+Show exact location on map.
+
+List fuel types available at that station.
+
+Show available fuel agents at that station.
+
+User can select a fuel agent, and the map will show a line (route path) from user to the agent using Mapbox Directions API.
+
+🛒 Fuel + Snack Checkout
+On checkout:
+
+User can choose fuel type & amount.
+
+Add snacks (only from local catalog, depending on country/city).
+
+Local taxes & pricing should apply.
+
+Payment can be done via integrated gateway (Stripe/PayPal/custom).
+
+Generate a digital receipt after payment.
+
+Allow rating the fuel agent (1–5 stars + optional comment).
+
+🧾 After Checkout
+Save full transaction:
+
+User location.
+
+Station ID & agent ID.
+
+Fuel type/amount.
+
+Snacks.
+
+Payment total.
+
+Rating + timestamp.
+
+Show receipt screen with:
+
+Map path.
+
+Summary of transaction.
+
+Option to download / print.
+
+🔧 Fix These Issues:
+Clicking on fuel station shows wrong or blank location on map → likely due to wrong lat/lon data or missing Mapbox re-render trigger.
+
+Fuel agents names not showing correctly or not updating based on selected station → make sure agents are filtered dynamically based on selected station ID.
+
+Snack list does not vary by country → snacks should be fetched per country via backend API or local database filter.
+
+🧠 What You Should Generate:
+Fix the logic flow of components: location → map → stations → fuel agent → checkout → receipt.
+
+Suggest proper data structure / models for stations, agents, fuel types, snacks, transactions.
+
+Improve how Mapbox is integrated: geolocation, reverse geocode, directions.
+
+Optimize UI flow, possibly using screens like: Home → Map → Station Details → Checkout → Receipt.
+
+Ensure everything is modular & maintainable.
+
+Optional Tech Stack for Reference:
+
+Frontend: React Native / Flutter / Expo
+
+Backend: Node.js / Flask / Firebase
+
+Map: Mapbox GL JS / Mapbox SDK
+
+Geolocation: browser/device GPS + reverse geocode API
+
+Payment: Stripe, PayPal, or custom regional gateway
+
+Database: Firebase / Supabase / PostgreSQL
+
+If you're using Replit, make sure your environment supports:
+
+API calls to external services (Mapbox, Stripe, etc).
+
+Location permissions.
+
+Data persistence (use Firebase or local JSON database for prototype)

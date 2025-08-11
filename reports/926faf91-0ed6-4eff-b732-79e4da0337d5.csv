@@ -1,0 +1,15 @@
+Report: Daily Operations Report
+Generated: 2025-08-11T02:54:08.677Z
+
+Agent Performance
+id,name,deliveries,rating,efficiency
+agent_001,Agent Alpha,25,4.8,92
+agent_002,Agent Beta,32,4.6,89
+agent_003,Agent Gamma,18,4.9,95
+
+Inventory Status
+station,fuel_type,level,capacity,status
+Downtown,gasoline,5549,10000,healthy
+Uptown,diesel,2150,8000,low
+Airport,premium,8913,12000,healthy
+

@@ -1,0 +1,108 @@
+Fuel User App – Specification Summary for Flow Restructuring
+1. 🌍 Location Detection Flow
+Auto-detect user’s current country & city via device GPS + reverse geocoding (Mapbox/Google API).
+
+Users can also manually change location from Home screen (country & city selector).
+
+Once location is set:
+
+Map re-centers.
+
+Nearby fuel stations are re-fetched.
+
+Fuel types and snacks are dynamically filtered based on country/city.
+
+Fuel agents shown are filtered based on selected station in that location.
+
+2. ⛽ Fuel Station Selection Enhancements
+When user taps on a station:
+
+Show detail screen with station info, fuel types available, and agents assigned.
+
+Map should correctly mark the exact station location and offer direction preview.
+
+Agents are dynamically filtered from backend by:
+
+station_id
+
+agent_status = available
+
+Bug to fix: Currently station map marker is inaccurate or blank. Suspected cause: incorrect lat/lon or missing MapboxGL.Camera update.
+
+3. 🛒 Checkout & Payment Process Improvements
+User selects:
+
+Fuel type + amount
+
+Snacks (filtered by location)
+
+Total price = fuel + snack + local tax
+
+Proceed to payment:
+
+Use Stripe (or placeholder) for prototype
+
+Once successful:
+
+Save transaction to backend (fuel, snack, agent, time, location)
+
+Show success screen with:
+
+Summary
+
+Map path (user ↔ agent)
+
+Receipt
+
+“Rate agent” feature (1–5 stars + optional comment)
+
+4. 🧾 Receipt & Transaction Management
+Receipt includes:
+
+Fuel station & agent name
+
+Timestamp
+
+Total items & price breakdown
+
+User location at order time
+
+Map route from user → agent (Mapbox directions)
+
+Users can:
+
+View past receipts
+
+Reorder
+
+Download/print (optional later)
+
+🔧 Current Flow Structure
+plaintext
+Copy
+Edit
+Authentication:
+  SplashScreen → Onboarding → AuthLanding → Login/Register
+
+Main Flow:
+  Home
+    ↳ Country/City Selection (Manual or GPS Auto)
+    ↳ Nearby Stations (Map + List)
+      ↳ Fuel Station Detail
+        ↳ Fuel Agent Selection (with route)
+        ↳ Checkout (Fuel + Snacks)
+        ↳ Payment → Order Tracking → Receipt
+
+Profile:
+  Profile → Order History → Saved Locations → Settings
+✅ Final Request to Replit Team:
+Please help restructure the flow to ensure:
+
+Location-dependent logic is respected
+
+Station selection & agent display are accurate
+
+Checkout adapts to region (fuel & snack types)
+
+Receipt generation includes location, map, and transaction details
+

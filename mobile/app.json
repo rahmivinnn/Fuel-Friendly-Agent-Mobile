@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "FuelFriend Agent",
+    "slug": "fuelfriend-agent",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#22C55E"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fuelfriend.agent",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses location to track deliveries and find nearby customers.",
+        "NSCameraUsageDescription": "This app uses camera for face verification and order documentation.",
+        "NSMicrophoneUsageDescription": "This app may use microphone for customer communication."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#22C55E"
+      },
+      "package": "com.fuelfriend.agent",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION", 
+        "CAMERA",
+        "RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-camera",
+      "expo-face-detector"
+    ],
+    "scheme": "fuelfriend-agent"
+  }
+}
