@@ -1,11 +1,11 @@
 import sgMail from '@sendgrid/mail';
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error("SENDGRID_API_KEY environment variable must be set");
+// Make SendGrid optional for development
+if (process.env.SENDGRID_API_KEY) {
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+} else {
+  console.log('⚠️  SENDGRID_API_KEY not set - email functionality will be disabled');
 }
-
-
-sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 interface EmailParams {
   to: string;
@@ -18,6 +18,14 @@ export class EmailService {
   private static defaultFrom = 'test@example.com'; // Use verified sender - change this to your verified SendGrid sender
 
   static async sendEmail(params: EmailParams): Promise<boolean> {
+    // If SendGrid is not configured, just log the email for development
+    if (!process.env.SENDGRID_API_KEY) {
+      console.log(`📧 [DEV] Email would be sent to ${params.to}:`);
+      console.log(`📧 Subject: ${params.subject}`);
+      console.log(`📧 Content: ${params.html.substring(0, 200)}...`);
+      return true;
+    }
+
     const startTime = Date.now();
     try {
       const msg = {

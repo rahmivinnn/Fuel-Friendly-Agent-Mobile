@@ -130,7 +130,7 @@ export class DatabaseStorage implements IStorage {
             email ? eq(passwordResets.email, email) : undefined,
             phone ? eq(passwordResets.phone, phone) : undefined
           ),
-          eq(passwordResets.isUsed, false)
+          eq(passwordResets.isUsed, 0)
         )
       );
     
@@ -156,7 +156,7 @@ export class DatabaseStorage implements IStorage {
             eq(passwordResets.phone, identifier)
           ),
           eq(passwordResets.resetCode, code),
-          eq(passwordResets.isUsed, false),
+          eq(passwordResets.isUsed, 0),
           gt(passwordResets.expiresAt, new Date())
         )
       );
@@ -176,7 +176,7 @@ export class DatabaseStorage implements IStorage {
             eq(passwordResets.phone, identifier)
           ),
           eq(passwordResets.resetCode, code),
-          eq(passwordResets.isUsed, false),
+          eq(passwordResets.isUsed, 0),
           gt(passwordResets.expiresAt, new Date())
         )
       );
@@ -207,7 +207,7 @@ export class DatabaseStorage implements IStorage {
 
   // Fuel Station methods
   async getFuelStations(country?: string, latitude?: number, longitude?: number, radius?: number): Promise<FuelStation[]> {
-    let conditions = [eq(fuelStations.isActive, true)];
+    let conditions = [eq(fuelStations.isActive, 1)];
     
     if (country) {
       conditions.push(eq(fuelStations.country, country));
@@ -262,7 +262,7 @@ export class DatabaseStorage implements IStorage {
 
   async searchFuelStations(query: string, country?: string): Promise<FuelStation[]> {
     let conditions = [
-      eq(fuelStations.isActive, true),
+      eq(fuelStations.isActive, 1),
       or(
         sql`LOWER(${fuelStations.name}) LIKE LOWER(${'%' + query + '%'})`,
         sql`LOWER(${fuelStations.address}) LIKE LOWER(${'%' + query + '%'})`,
@@ -291,7 +291,7 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(drivers)
-      .where(and(eq(drivers.country, country), eq(drivers.isActive, true)))
+      .where(and(eq(drivers.country, country), eq(drivers.isActive, 1)))
       .orderBy(desc(drivers.rating));
   }
 
@@ -308,7 +308,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async findAvailableDriver(country: string, latitude?: number, longitude?: number): Promise<Driver | undefined> {
-    let conditions = [eq(drivers.country, country), eq(drivers.isActive, true)];
+    let conditions = [eq(drivers.country, country), eq(drivers.isActive, 1)];
     
     let query = db.select().from(drivers).where(and(...conditions));
 
@@ -518,7 +518,7 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(paymentMethods)
-      .where(and(eq(paymentMethods.userId, userId), eq(paymentMethods.isActive, true)))
+      .where(and(eq(paymentMethods.userId, userId), eq(paymentMethods.isActive, 1)))
       .orderBy(desc(paymentMethods.isDefault), desc(paymentMethods.createdAt));
   }
 
