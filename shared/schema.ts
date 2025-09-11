@@ -11,8 +11,8 @@ export const users = pgTable("users", {
   phone: text("phone").unique(),
   googleId: text("google_id").unique(),
   profileImage: text("profile_image"),
-  isEmailVerified: boolean("is_email_verified").default(false),
-  isPhoneVerified: boolean("is_phone_verified").default(false),
+  isEmailVerified: integer("is_email_verified").default(0),
+  isPhoneVerified: integer("is_phone_verified").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -23,7 +23,7 @@ export const passwordResets = pgTable("password_resets", {
   phone: text("phone"),
   resetCode: text("reset_code").notNull(),
   expiresAt: timestamp("expires_at").notNull(),
-  isUsed: boolean("is_used").default(false),
+  isUsed: integer("is_used").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -34,7 +34,7 @@ export const vehicles = pgTable("vehicles", {
   model: text("model").notNull(),
   year: integer("year").notNull(),
   fuelType: text("fuel_type").notNull().default("gasoline"),
-  isDefault: boolean("is_default").default(false),
+  isDefault: integer("is_default").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -49,7 +49,7 @@ export const fuelFillUps = pgTable("fuel_fill_ups", {
   totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
   stationName: text("station_name"),
   fuelType: text("fuel_type").notNull().default("gasoline"),
-  isFull: boolean("is_full").default(true),
+  isFull: integer("is_full").default(1),
   notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -143,7 +143,7 @@ export const fuelStations = pgTable("fuel_stations", {
   reviewCount: integer("review_count").default(0),
   pricePerLiter: jsonb("price_per_liter"), // {"regular": 1.25, "premium": 1.45, "diesel": 1.30}
   currency: text("currency").notNull().default("USD"),
-  isActive: boolean("is_active").default(true),
+  isActive: integer("is_active").default(1),
   imageUrl: text("image_url"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -161,7 +161,7 @@ export const drivers = pgTable("drivers", {
   rating: decimal("rating", { precision: 3, scale: 2 }).default("5.0"),
   reviewCount: integer("review_count").default(0),
   country: text("country").notNull(),
-  isActive: boolean("is_active").default(true),
+  isActive: integer("is_active").default(1),
   currentLatitude: decimal("current_latitude", { precision: 10, scale: 8 }),
   currentLongitude: decimal("current_longitude", { precision: 11, scale: 8 }),
   lastLocationUpdate: timestamp("last_location_update"),
@@ -229,8 +229,8 @@ export const userSettings = pgTable("user_settings", {
   }),
   preferredCurrency: text("preferred_currency").default("USD"),
   preferredLanguage: text("preferred_language").default("en"),
-  darkMode: boolean("dark_mode").default(false),
-  autoSync: boolean("auto_sync").default(true),
+  darkMode: integer("dark_mode").default(0),
+  autoSync: integer("auto_sync").default(1),
   defaultDeliveryAddress: text("default_delivery_address"),
   defaultLatitude: decimal("default_latitude", { precision: 10, scale: 8 }),
   defaultLongitude: decimal("default_longitude", { precision: 11, scale: 8 }),
@@ -248,8 +248,8 @@ export const paymentMethods = pgTable("payment_methods", {
   expiryMonth: integer("expiry_month"),
   expiryYear: integer("expiry_year"),
   holderName: text("holder_name"),
-  isDefault: boolean("is_default").default(false),
-  isActive: boolean("is_active").default(true),
+  isDefault: integer("is_default").default(0),
+  isActive: integer("is_active").default(1),
   stripePaymentMethodId: text("stripe_payment_method_id"), // For Stripe integration
   paypalEmail: text("paypal_email"), // For PayPal
   createdAt: timestamp("created_at").defaultNow(),

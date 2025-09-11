@@ -8,7 +8,7 @@ import { securityHeaders, corsOptions, requestLogger, ipFilter, generalLimiter }
 import { sanitizeInput } from "./middleware/validation";
 import { taskScheduler } from "./background/scheduler";
 import adminRoutes from "./routes/adminRoutes";
-import authRoutes from "./routes/authRoutes";
+import authRoutes from "./auth/routes";
 import customerRoutes from "./routes/customerRoutes";
 import paymentRoutes from "./routes/paymentRoutes";
 import fileRoutes from "./routes/fileRoutes";
@@ -139,19 +139,19 @@ app.get('/api/metrics', (req: Request, res: Response) => {
   
   // Graceful shutdown handling
   process.on('SIGTERM', () => {
-    logger.info('🛑 Received SIGTERM, shutting down gracefully...');
+    console.log('🛑 Received SIGTERM, shutting down gracefully...');
     taskScheduler.stop();
     server.close(() => {
-      logger.info('✅ Server shutdown complete');
+      console.log('✅ Server shutdown complete');
       process.exit(0);
     });
   });
   
   process.on('SIGINT', () => {
-    logger.info('🛑 Received SIGINT, shutting down gracefully...');
+    console.log('🛑 Received SIGINT, shutting down gracefully...');
     taskScheduler.stop();
     server.close(() => {
-      logger.info('✅ Server shutdown complete');
+      console.log('✅ Server shutdown complete');
       process.exit(0);
     });
   });
