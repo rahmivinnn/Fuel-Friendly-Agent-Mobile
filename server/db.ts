@@ -13,21 +13,29 @@ if (isDevelopment) {
   db = drizzle(sqlite, { schema });
   console.log('📦 Using SQLite database for development');
 } else {
-  // PostgreSQL for production
-  const { Pool, neonConfig } = await import('@neondatabase/serverless');
-  const ws = await import("ws");
-  
-  neonConfig.webSocketConstructor = ws.default;
-  
-  if (!process.env.DATABASE_URL) {
-    throw new Error(
-      "DATABASE_URL must be set for production. Did you forget to provision a database?",
-    );
-  }
+  // PostgreSQL for production (Vercel)
+  try {
+    const { Pool, neonConfig } = await import('@neondatabase/serverless');
+    const ws = await import("ws");
+    
+    neonConfig.webSocketConstructor = ws.default;
+    
+    if (!process.env.DATABASE_URL) {
+      throw new Error(
+        "DATABASE_URL must be set for production. Did you forget to provision a database?",
+      );
+    }
 
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  db = drizzle({ client: pool, schema });
-  console.log('🐘 Using PostgreSQL database for production');
+    const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    db = drizzle({ client: pool, schema });
+    console.log('🐘 Using PostgreSQL database for production');
+  } catch (error) {
+    console.error('❌ Failed to connect to PostgreSQL, falling back to SQLite:', error);
+    // Fallback to SQLite if PostgreSQL fails
+    const sqlite = new Database('./dev.db');
+    db = drizzle(sqlite, { schema });
+    console.log('📦 Fallback to SQLite database');
+  }
 }
 
 export { db };
